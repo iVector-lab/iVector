@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AcademicPage } from "@/components/academic-page";
 import styles from "@/components/academic-page.module.css";
 import { loadContent } from "@/data/load-content";
-import { site } from "@/data/site";
+import { site, sitePath } from "@/data/site";
 import { PixelArrow } from "@/components/pixel-link";
 import { LabEmail } from "@/components/site-shell";
 import { publicMetadata } from "@/data/seo";
@@ -34,7 +34,7 @@ export default async function AboutPage() {
       {about.environmentPhoto && (
         <section>
           <h2>Our environment</h2>
-          <Image {...about.environmentPhoto} alt={about.environmentPhoto.alt} unoptimized />
+          <Image {...about.environmentPhoto} src={sitePath(about.environmentPhoto.src)} alt={about.environmentPhoto.alt} unoptimized />
         </section>
       )}
       {(hasResearch || people.length > 0) && <div className={styles.actions} data-about-actions>

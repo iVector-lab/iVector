@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { sitePath } from "@/data/site";
 import type { CmsAsset, CmsEntry, CmsKind } from "../../../cms/model";
 import GameScores from "./game-scores";
 import Editor, { entryLabel, sectionLabels } from "./editor";
@@ -253,7 +254,7 @@ export default function Dashboard() {
           if (password !== confirmation) throw new Error("The passwords do not match.");
           const result = await (await auth()).resetPassword({ newPassword: password, token: resetToken });
           if (result.error) throw new Error("The password could not be reset. Request a new recovery email.");
-          setResetToken(""); setPassword(""); setConfirmation(""); window.history.replaceState(null, "", "/dashboard/");
+          setResetToken(""); setPassword(""); setConfirmation(""); window.history.replaceState(null, "", sitePath("/dashboard/"));
           setMessage("Password updated. Sign in with your new password.");
         });
       } : signIn}>
@@ -263,7 +264,7 @@ export default function Dashboard() {
         <div className={styles.actions}><button className="button" type="submit" disabled={!configured || busy}>{busy ? "Working…" : resetToken ? "Set password" : "Sign in"}</button></div>
       </form>
       <button type="button" className={styles.textButton} disabled={!configured || busy} onClick={() => void run(async () => {
-        const result = await (await auth()).requestPasswordReset({ email: accountEmail, redirectTo: `${window.location.origin}/dashboard/` });
+        const result = await (await auth()).requestPasswordReset({ email: accountEmail, redirectTo: new URL(sitePath("/dashboard/"), window.location.origin).href });
         if (result.error) throw new Error("The recovery email could not be requested. Try again.");
         setMessage("Recovery email requested. Check the account mailbox.");
       })}>Send recovery email</button>

@@ -6,6 +6,12 @@ export const site = {
   email: "ivectorjack@gmail.com",
 };
 
+export function sitePath(path: string) {
+  return path.startsWith("/") && !path.startsWith("//")
+    ? (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + path
+    : path;
+}
+
 export const navigation = [
   { href: "/", label: "Home" },
   { href: "/about/", label: "About" },

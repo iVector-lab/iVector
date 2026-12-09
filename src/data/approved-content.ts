@@ -4,10 +4,7 @@ export const approved = {
     "text": "At iVector Lab, we explore new ideas in computer science through research, experimentation, and collaboration. Based at National Dong Hwa University, we strive to turn curiosity into meaningful discoveries and practical solutions."
   },
   "about": {
-    "introduction": "At iVector Lab, we explore new ideas in computer science through research, experimentation, and collaboration. Based at National Dong Hwa University, we strive to turn curiosity into meaningful discoveries and practical solutions.",
-    "vision": "Vision here",
-    "mission": "Mision here",
-    "philosophy": "Research approach"
+    "introduction": "At iVector Lab, we explore new ideas in computer science through research, experimentation, and collaboration. Based at National Dong Hwa University, we strive to turn curiosity into meaningful discoveries and practical solutions."
   },
   "researchAreas": [],
   "projects": [],

@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import * as htmlParser from 'next/dist/compiled/node-html-parser/index.js';
 import { recordAnchor, recordHref, relatedRecords } from '../src/data/records.ts';
+import { sitePath } from '../src/data/site.ts';
 import { verifyMemberCards } from './verify-member-cards.mjs';
 
 const linkValues = links => links.map(link => [link.text.trim(), link.getAttribute('href')]);
-const expectedLinks = links => links.map(({ label, href }) => [label, href]);
+const expectedLinks = links => links.map(({ label, href }) => [label, sitePath(href)]);
 const texts = (node, selector) => node.querySelectorAll(selector).map(item => item.text);
 
 export function verifyAcademicPages(pages, snapshot) {
@@ -18,15 +19,15 @@ export function verifyAcademicPages(pages, snapshot) {
   };
   const home = main('/');
   equal('/', 'introduction', home.querySelector('section[aria-labelledby="welcome"] p')?.text, homeIntroduction.text);
-  const academic = researchAreas.length ? ['Explore Research', '/research/'] : people.length ? ['Meet the lab', '/people/'] : null;
+  const academic = researchAreas.length ? ['Explore Research', sitePath('/research/')] : people.length ? ['Meet the lab', sitePath('/people/')] : null;
   equal('/', 'hero links', linkValues(home.querySelectorAll('section[aria-labelledby="welcome"] a')), [
-    ...(academic ? [academic] : []), ['Enter Virtual Lab', '/virtual-lab/'],
+    ...(academic ? [academic] : []), ['Enter Virtual Lab', sitePath('/virtual-lab/')],
   ]);
-  equal('/', 'featured destination', home.querySelector('a[data-featured]')?.getAttribute('href'), academic?.[1] ?? '/about/');
+  equal('/', 'featured destination', home.querySelector('a[data-featured]')?.getAttribute('href'), academic?.[1] ?? sitePath('/about/'));
   const previews = home.querySelectorAll('a[data-record-preview]');
   equal('/', 'previews', previews.map(link => [link.querySelector('h3')?.text, link.querySelector('p')?.text, link.getAttribute('href')]),
     [['research', researchAreas], ['projects', projects]].flatMap(([kind, records]) => records.slice(0, 3)
-      .map(({ id, title, description }) => [title, description, recordHref(kind, id)])));
+      .map(({ id, title, description }) => [title, description, sitePath(recordHref(kind, id))])));
 
   const aboutPage = main('/about/');
   equal('/about/', 'introduction', aboutPage.querySelector('[data-about-introduction]')?.text, about.introduction);
@@ -37,12 +38,12 @@ export function verifyAcademicPages(pages, snapshot) {
     ...(about.environmentPhoto ? [['Our environment', []]] : []),
   ]);
   equal('/about/', 'actions', linkValues(aboutPage.querySelectorAll('[data-about-actions] a')), [
-    ...(researchAreas.length ? [['Explore Research', '/research/']] : []),
-    ...(people.length ? [['Meet the lab', '/people/']] : []),
+    ...(researchAreas.length ? [['Explore Research', sitePath('/research/')]] : []),
+    ...(people.length ? [['Meet the lab', sitePath('/people/')]] : []),
   ]);
   const image = aboutPage.querySelector('img');
   equal('/about/', 'environment image', image && ['src', 'alt', 'width', 'height'].map(key => image.getAttribute(key)),
-    about.environmentPhoto ? [about.environmentPhoto.src, about.environmentPhoto.alt, String(about.environmentPhoto.width), String(about.environmentPhoto.height)] : null);
+    about.environmentPhoto ? [sitePath(about.environmentPhoto.src), about.environmentPhoto.alt, String(about.environmentPhoto.width), String(about.environmentPhoto.height)] : null);
 
   for (const [route, records, emptyMessage] of [
     ['/research/', researchAreas, 'No research areas listed.'],

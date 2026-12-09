@@ -3,6 +3,7 @@
 import LightTheLab from "@/components/light-the-lab/game";
 import { LabMapArt, type AmbientRoom } from "@/components/lab-map-art";
 import { useSceneMotion } from "@/components/motion";
+import { sitePath } from "@/data/site";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { flushSync } from "react-dom";
 import { canInspectSignalBox, canOpenBook, canStand, guideNear, guides, hasLineOfSight, move, roomAt, spawn, vectors, type Direction, type Guide, type Point } from "./scene-data";
@@ -263,7 +264,7 @@ export default function Playable() {
         <p className={styles.hint}>Fictional website guide</p>
         <p id="guide-dialogue">{guide.dialogue}</p>
         <div className={styles.dialogActions}>
-          <a className="button" href={guide.href}>Open {guide.label}</a>
+          <a className="button" href={sitePath(guide.href)}>Open {guide.label}</a>
           <button type="button" className="button button-secondary" onClick={closeDialogue}>Close</button>
         </div>
       </>}

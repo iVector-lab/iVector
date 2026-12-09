@@ -1,9 +1,11 @@
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, isAbsolute, relative, resolve, sep } from "node:path";
+import { sitePath } from "../src/data/site.ts";
 
 const root = resolve("out");
 const origin = "http://127.0.0.1:4173";
+const basePath = sitePath("/").slice(0, -1);
 const contentTypes = {
   ".css": "text/css",
   ".html": "text/html; charset=utf-8",
@@ -26,7 +28,7 @@ async function sendNotFound(request, response) {
   }
   const page = await readFile(resolve(root, "404.html")).catch(error => {
     if (error.code !== "ENOENT") console.error(error);
-    return '<!doctype html><html lang="en"><meta charset="utf-8"><title>Page not found</title><h1>Page not found</h1><p><a href="/">Back to home</a></p></html>';
+    return `<!doctype html><html lang="en"><meta charset="utf-8"><title>Page not found</title><h1>Page not found</h1><p><a href="${sitePath("/")}">Back to home</a></p></html>`;
   });
   response.writeHead(404, { "Content-Type": contentTypes[".html"] }).end(page);
 }
@@ -39,7 +41,12 @@ createServer(async (request, response) => {
 
   try {
     const pathname = decodeURIComponent(new URL(request.url, origin).pathname);
-    const destination = resolve(root, `.${pathname}`, extname(pathname) ? "" : "index.html");
+    if (!pathname.startsWith(`${basePath}/`)) {
+      await sendNotFound(request, response);
+      return;
+    }
+    const pagePath = pathname.slice(basePath.length);
+    const destination = resolve(root, `.${pagePath}`, extname(pagePath) ? "" : "index.html");
     const localPath = relative(root, destination);
     if (isAbsolute(localPath) || localPath === ".." || localPath.startsWith(`..${sep}`)) {
       await sendNotFound(request, response);
@@ -57,4 +64,4 @@ createServer(async (request, response) => {
       console.error(error);
     }
   }
-}).listen(4173, "127.0.0.1", () => console.log(`Static export available at ${origin}`));
+}).listen(4173, "127.0.0.1", () => console.log(`Static export available at ${origin}${sitePath("/")}`));

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { Photo } from "@/data/content";
+import { sitePath } from "@/data/site";
 
 export function MemberPortrait({ photo, initials, className }: {
   photo?: Photo;
@@ -16,6 +17,7 @@ export function MemberPortrait({ photo, initials, className }: {
       {photo && failedSource !== photo.src && (
         <Image
           {...photo}
+          src={sitePath(photo.src)}
           alt={photo.alt}
           unoptimized
           ref={image => {
