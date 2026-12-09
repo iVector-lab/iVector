@@ -38,13 +38,13 @@ Preview builds use `noindex` and publish an empty sitemap. For an approved relea
 
 The release sitemap lists Home, About, Virtual Lab, and directories with published records. Empty directories remain reachable and gain indexing when the next release contains records. The dashboard and 404 always use `noindex`. For a GitHub Pages project site, verify that routes, scripts, images, and sign-in work under the project path before publishing. `SITE_URL` configures search URLs. Hosting a Next.js export under a path also requires a matching build-time `basePath` and prefix-aware application links and assets. Crawlers read `robots.txt` at the host root, so submit the project's `sitemap.xml` directly in Search Console.
 
-### GitHub Pages for iVector-Laboratory/iVector
+### GitHub Pages for iVector-lab/iVector
 
-In the repository, set **Settings → Pages → Source** to **GitHub Actions**. The **Deploy website to GitHub Pages** workflow runs manually on `main` and publishes the committed snapshot at `https://ivector-laboratory.github.io/iVector/`. Review the snapshot before running the workflow. To release newer CMS content, first validate it privately with `npm run cms:check`, refresh the committed snapshot with `npm run cms:offline`, and review the resulting records and media before committing.
+In the repository, set **Settings → Pages → Source** to **GitHub Actions**. The **Deploy website to GitHub Pages** workflow runs manually on `main` and publishes the committed snapshot at `https://ivector-lab.github.io/iVector/`. Review the snapshot before running the workflow. To release newer CMS content, first validate it privately with `npm run cms:check`, refresh the committed snapshot with `npm run cms:offline`, and review the resulting records and media before committing.
 
 The workflow builds under `/iVector/`. To review the same layout locally, set `NEXT_PUBLIC_BASE_PATH=/iVector` in the environment for both `npm run build` and `npm run preview`, then visit `http://127.0.0.1:4173/iVector/`. Keep the variable unset for normal root-path development and tests. Set it for both `cms:build` and `cms:verify` to verify a private export at the Pages base path.
 
-To connect dashboard sign-in and ranked scores, set the public `NEXT_PUBLIC_CMS_AUTH_URL`, `NEXT_PUBLIC_CMS_API_URL`, and `NEXT_PUBLIC_GAME_API_URL` as GitHub Actions repository variables. Authorize the origin `https://ivector-laboratory.github.io` in Neon Auth and the relevant Function allowlists before enabling the integrations. Keep database and storage credentials in private local build configuration. Enable `SITE_INDEXABLE=1` as a repository variable after launch approval.
+To connect dashboard sign-in and ranked scores, set the public `NEXT_PUBLIC_CMS_AUTH_URL`, `NEXT_PUBLIC_CMS_API_URL`, and `NEXT_PUBLIC_GAME_API_URL` as GitHub Actions repository variables. Authorize the origin `https://ivector-lab.github.io` in Neon Auth and the relevant Function allowlists before enabling the integrations. Keep database and storage credentials in private local build configuration. Enable `SITE_INDEXABLE=1` as a repository variable after launch approval.
 
 ## 5. Domain and HTTPS
 

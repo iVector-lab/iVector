@@ -34,7 +34,7 @@ Activation progress verified on 2026-11-17: the Free Singapore project `broad-qu
 
 The CMS uses a protected `/dashboard/` route in the existing static site, one authenticated Neon Function, PostgreSQL, and a private image bucket. Service activation, real account recovery, live role permissions, and backup restoration must be verified with the owner's signed-in Neon account. This document does not claim those external checks have passed. No public website deployment is included.
 
-The source repository is **iVector-Laboratory/iVector**. Its GitHub workflows build approved local records without remote CMS credentials. Never upload private CMS snapshots, backups, environment files, draft screenshots, or authenticated test artifacts to that repository or its public Actions artifacts.
+The source repository is **iVector-lab/iVector**. Its GitHub workflows build approved local records without remote CMS credentials. Never upload private CMS snapshots, backups, environment files, draft screenshots, or authenticated test artifacts to that repository or its public Actions artifacts.
 
 ## Approved content and editing scope
 

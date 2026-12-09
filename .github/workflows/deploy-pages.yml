@@ -24,7 +24,7 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /iVector
-          SITE_URL: https://ivector-laboratory.github.io/iVector/
+          SITE_URL: https://ivector-lab.github.io/iVector/
           SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE || '0' }}
           NEXT_PUBLIC_CMS_AUTH_URL: ${{ vars.NEXT_PUBLIC_CMS_AUTH_URL }}
           NEXT_PUBLIC_CMS_API_URL: ${{ vars.NEXT_PUBLIC_CMS_API_URL }}
