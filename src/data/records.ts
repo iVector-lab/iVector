@@ -23,6 +23,22 @@ export function recordHref(kind: RecordKind, id: string): string {
   return `/${kind}/#${encodeURIComponent(recordAnchor(id))}`;
 }
 
+export function memberPublicationsHref(id: string) {
+  return `/publications/?${new URLSearchParams({ member: id })}`;
+}
+
+function relatedTo(source: { id: string; relatedIds?: readonly string[] } | undefined, record: { id: string; relatedIds?: readonly string[] }) {
+  return !!source && source.id !== record.id && (source.relatedIds?.includes(record.id) || record.relatedIds?.includes(source.id));
+}
+
+export function publicationMembers(people: readonly Person[], publication: Publication) {
+  return people.filter(person => relatedTo(publication, person));
+}
+
+export function newestPublications(publications: readonly Publication[]) {
+  return publications.toSorted((first, second) => second.year - first.year);
+}
+
 export function validateRecords(snapshot: RecordSnapshot): void {
   const records = groups.flatMap(([key]) => [...snapshot[key]]);
   const ids = new Set<string>();
@@ -44,9 +60,22 @@ export function validateRecords(snapshot: RecordSnapshot): void {
 export function relatedRecords(snapshot: RecordSnapshot, id: string) {
   const source = groups.flatMap(([key]) => [...snapshot[key]]).find(record => record.id === id);
   return groups.map(([key, kind, label]) => ({
+    kind,
     label,
     records: snapshot[key]
-      .filter(record => record.id !== id && (source?.relatedIds?.includes(record.id) || record.relatedIds?.includes(id)))
+      .filter(record => relatedTo(source, record))
       .map(record => ({ id: record.id, label: "name" in record ? record.name : record.title, href: kind === "people" ? undefined : recordHref(kind, record.id) })),
   })).filter(group => group.records.length);
+}
+
+export function profileRelatedRecords(snapshot: RecordSnapshot, id: string) {
+  const related = relatedRecords({ ...snapshot, publications: newestPublications(snapshot.publications) }, id);
+  const publicationCount = related.find(group => group.kind === "publications")?.records.length ?? 0;
+  return {
+    groups: related.map(group => group.kind === "publications" ? { ...group, records: group.records.slice(0, 3) } : group),
+    morePublications: publicationCount > 3 ? {
+      label: `View all ${publicationCount} publications`,
+      href: memberPublicationsHref(id),
+    } : undefined,
+  };
 }

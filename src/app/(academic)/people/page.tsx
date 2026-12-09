@@ -55,7 +55,7 @@ export default async function PeoplePage() {
                       {[...new Set(skills)].map(skill => <li key={skill}>{skill}</li>)}
                     </ul>
                   </div>}
-                  <RelatedRecords content={content} id={id} numbered={professor} />
+                  <RelatedRecords content={content} id={id} numbered={professor} profile />
                   {(email || uniqueLinks.length > 0) && (
                     <div className={cards.contacts}>
                       {email && (

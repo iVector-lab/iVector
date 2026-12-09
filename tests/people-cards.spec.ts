@@ -123,9 +123,9 @@ test("only the professor's related academic links are numbered", async ({ page }
   test.skip(!mockedServices, "The fixture links a publication to the professor.");
   await page.goto("/people/");
   const professor = page.locator("#record-yu-chieh-ho");
-  await expect(professor.locator('ol[aria-label="Related publications"] a')).toHaveAttribute("href", "/publications/#record-fixture-paper");
+  await expect(professor.locator('ol[aria-label="Related publications"] a').first()).toHaveAttribute("href", "/publications/#record-fixture-paper-new");
   await expect(professor.getByRole("link", { name: "Official profile", exact: true })).toBeVisible();
   await expect(professor.locator("ol a").filter({ hasText: "Official profile" })).toHaveCount(0);
-  expect(await professor.locator("[data-related-records] a").count()).toBe(await professor.locator("ol > li > a").count());
+  expect(await professor.locator("[data-related-records] li a").count()).toBe(await professor.locator("ol > li > a").count());
   await expect(page.locator("#record-fixture-member ol")).toHaveCount(0);
 });

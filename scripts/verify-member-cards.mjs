@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import * as htmlParser from 'next/dist/compiled/node-html-parser/index.js';
 import { memberAlternateName, memberResources } from '../src/data/content.ts';
 import { memberGroups, roleHeadings, studentStatuses } from '../src/data/member-roles.ts';
-import { recordAnchor, relatedRecords } from '../src/data/records.ts';
+import { profileRelatedRecords, recordAnchor } from '../src/data/records.ts';
 import { sitePath } from '../src/data/site.ts';
 
 export function verifyMemberCards(html, snapshot) {
@@ -28,8 +28,12 @@ export function verifyMemberCards(html, snapshot) {
       [person.studentId, person.nationality, person.status && studentStatuses[person.status]].filter(Boolean), person.id);
     assert.equal(card.querySelector('h4 + p')?.text, person.interests, person.id);
     assert.deepEqual(card.querySelectorAll('[aria-label="Skills"] li').map(node => node.text), [...new Set(person.skills)], person.id);
-    const related = relatedRecords(snapshot, person.id).flatMap(group => group.records);
-    const links = related.filter(record => record.href).map(({ label, href }) => [label, sitePath(href)]);
+    const { groups, morePublications } = profileRelatedRecords(snapshot, person.id);
+    const related = groups.flatMap(group => group.records);
+    const links = groups.flatMap(group => [
+      ...group.records.filter(record => record.href).map(({ label, href }) => [label, sitePath(href)]),
+      ...(group.kind === 'publications' && morePublications ? [[morePublications.label, sitePath(morePublications.href)]] : []),
+    ]);
     assert.deepEqual(card.querySelectorAll('[data-related-member]').map(node => node.text), related.filter(record => !record.href).map(record => record.label), person.id);
     assert.equal(card.querySelector('button[aria-label^="Copy email"]'), null, person.id);
     if (person.email) links.push([person.email, 'mailto:' + person.email]);

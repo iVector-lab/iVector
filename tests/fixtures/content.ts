@@ -27,11 +27,14 @@ export function fixtureContent(): Snapshot {
       skills: ["Scientific computing", "Data visualization", "Interface prototyping"],
       links: [{ label: "Professional profile and selected academic work", href: "https://profile.example.test/fixture" }],
     } : person),
-      { id: "fixture-member", name: "Fixture member", role: "PhD Student", status: "active", initials: "FM" },
+      { id: "fixture-member", name: "Fixture member", role: "PhD Student", status: "active", initials: "FM", relatedIds: ["fixture-paper-member"] },
       { id: "fixture-graduate", name: "Fixture graduate", role: "Undergraduate Student", status: "graduated", initials: "FG" }],
     publications: [
-      { id: "fixture-paper", title: "Fixture paper", authors: ["Fixture Author", "Second Author"], venue: "Fixture Venue", year: 2025, relatedIds: emptyCatalog ? ["yu-chieh-ho"] : ["fixture-project", "yu-chieh-ho"] },
-      { id: "fixture-paper-new", title: "Newer fixture paper", authors: ["Fixture Author"], venue: "Fixture Venue", year: 2026, paper: { label: "Paper", href: "https://paper.example.test/" } },
+      { id: "fixture-paper", title: "Fixture paper", authors: ["Fixture Author", "Second Author"], venue: "Fixture Venue", year: 2025, relatedIds: emptyCatalog ? ["yu-chieh-ho", "fixture-member"] : ["fixture-project", "yu-chieh-ho", "fixture-member"] },
+      { id: "fixture-paper-new", title: "Newer fixture paper", authors: ["Fixture Author"], venue: "Fixture Venue", year: 2026, relatedIds: ["yu-chieh-ho", "fixture-member"], paper: { label: "Paper", href: "https://paper.example.test/" } },
+      { id: "fixture-paper-old", title: "Earlier fixture paper", authors: ["Fixture Author"], venue: "Fixture Venue", year: 2024, relatedIds: ["yu-chieh-ho"] },
+      { id: "fixture-paper-faculty", title: "Faculty fixture paper", authors: ["Fixture Author"], venue: "Fixture Venue", year: 2025, relatedIds: ["yu-chieh-ho"] },
+      { id: "fixture-paper-member", title: "Member fixture paper", authors: ["Another Author"], venue: "Fixture Venue", year: 2025 },
     ],
   };
 }

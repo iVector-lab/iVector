@@ -3,6 +3,7 @@
 .related ul { display: flex; flex-wrap: wrap; gap: 0 1rem; padding: 0; margin: 0; list-style: none; }
 .related ol { padding-inline-start: 2rem; margin: 0; }
 .related a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; overflow-wrap: anywhere; }
+.related .more { font-weight: 700; }
 .related a:focus-visible { text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .related a:active { background: var(--color-blue); transition-duration: 0s; }
 @media (hover: hover) and (pointer: fine) { .related a:hover { text-decoration-thickness: 2px; text-underline-offset: 4px; } }

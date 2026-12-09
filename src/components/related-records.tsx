@@ -1,11 +1,11 @@
-import { relatedRecords, type RecordSnapshot } from "@/data/records";
+import { profileRelatedRecords, relatedRecords, type RecordSnapshot } from "@/data/records";
 import { sitePath } from "@/data/site";
 import styles from "./related-records.module.css";
 
-export function RelatedRecords({ content, id, numbered = false }: { content: RecordSnapshot; id: string; numbered?: boolean }) {
-  const groups = relatedRecords(content, id);
+export function RelatedRecords({ content, id, numbered = false, profile = false }: { content: RecordSnapshot; id: string; numbered?: boolean; profile?: boolean }) {
+  const { groups, morePublications } = profile ? profileRelatedRecords(content, id) : { groups: relatedRecords(content, id), morePublications: undefined };
   if (!groups.length) return null;
-  return <div className={styles.related} data-related-records>{groups.map(({ label, records }) => {
+  return <div className={styles.related} data-related-records>{groups.map(({ kind, label, records }) => {
     const List = numbered && records.every(record => record.href) ? "ol" : "ul";
     return <div key={label}>
       <p>{label}</p>
@@ -14,6 +14,7 @@ export function RelatedRecords({ content, id, numbered = false }: { content: Rec
           {record.href ? <a href={sitePath(record.href)}>{record.label}</a> : record.label}
         </li>)}
       </List>
+      {kind === "publications" && morePublications && <a className={styles.more} href={sitePath(morePublications.href)}>{morePublications.label}</a>}
     </div>;
   })}</div>;
 }

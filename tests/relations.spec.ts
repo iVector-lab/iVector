@@ -11,7 +11,7 @@ const fixture: RecordSnapshot = {
 
 test("explicit relations are symmetric, deduplicated, and never inferred", () => {
   validateRecords(fixture);
-  expect(relatedRecords(fixture, "area")).toEqual([{ label: "Related projects", records: [{ id: "project", label: "Fixture project", href: recordHref("projects", "project") }] }]);
+  expect(relatedRecords(fixture, "area")).toEqual([{ kind: "projects", label: "Related projects", records: [{ id: "project", label: "Fixture project", href: recordHref("projects", "project") }] }]);
   expect(relatedRecords(fixture, "project").flatMap(group => group.records.map(record => record.id))).toEqual(["area", "person"]);
   expect(relatedRecords(fixture, "project")[1].records[0]).toMatchObject({ label: "Fixture member", href: undefined });
   expect(relatedRecords(fixture, "person").flatMap(group => group.records.map(record => record.id))).toEqual(["project"]);

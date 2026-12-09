@@ -211,7 +211,7 @@ The initial release is accepted when:
 
 Potential future work, not required for the initial release:
 - CMS expansion beyond the approved academic editing scope.
-- Publication search and filtering.
+- Publication search.
 - Additional languages beyond the confirmed launch scope.
 - More advanced Virtual Lab interactions.
 - Analytics integration.
@@ -228,7 +228,9 @@ The project owner approved Virtual Lab artwork on 2026-11-13. Academic content s
 
 ## P2 approved discovery and atmosphere requirements
 
-Directory filters: Research category, Projects category/year, People role, Publications year. Render a facet only when at least two supplied values exist. Combine selections, provide Reset filters and polite result counts, hide empty role groups, and preserve full server-rendered lists without JavaScript. No search.
+Directory filters cover Research category, Projects category and year, People role, and Publications year and lab member. Show the Lab member filter whenever a publication is linked to at least one member. Other facets require two supplied values. Combine selections, provide Reset filters and polite result counts, hide empty role groups, and preserve full server-rendered lists without JavaScript.
+
+People cards show the three newest related publications. Longer lists link to the archive filtered by the member’s stable ID. The filter uses links in either record’s related-record fields, so a publication can match multiple members while preserving the citation’s author order.
 
 Records can carry optional relatedIds pointing to explicitly approved academic relationships. Derive reverse links, validate targets and expose stable anchors; reveal filtered anchor destinations. No inferred authorship or invented content.
 
