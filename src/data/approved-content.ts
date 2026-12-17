@@ -42,9 +42,6 @@ export const approved = {
       "email": "611521418@gms.ndhu.edu.tw",
       "nationality": "Indonesia",
       "initials": "FF",
-      "skills": [
-        "Coding"
-      ],
       "websiteUrl": "https://felixferdinand.vercel.app/",
       "links": [
         {
