@@ -34,7 +34,7 @@ export default function Dashboard() {
   const configured = Boolean(authUrl && apiUrl);
   const [checking, setChecking] = useState(configured);
   const [authenticated, setAuthenticated] = useState(false);
-  const [username, setUsername] = useState("iVector");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
   const [resetToken, setResetToken] = useState("");
@@ -194,7 +194,7 @@ export default function Dashboard() {
     const deletionLabel = savedRecord.kind === "person" ? "Member" : savedRecord.published ? "Record" : "Draft";
     const prompt = action === "publish" ? "Publish this saved draft for the next website build?"
       : action === "unpublish" ? "Remove this record from the next website build?"
-      : `Permanently delete ${entryLabel(savedRecord)}? This also removes links to it from drafts and published records.${dirty ? " Your unsaved edits to this record will be discarded." : ""}`;
+        : `Permanently delete ${entryLabel(savedRecord)}? This also removes links to it from drafts and published records.${dirty ? " Your unsaved edits to this record will be discarded." : ""}`;
     if (!window.confirm(prompt)) return;
     await run(async () => {
       const result = await request<{ entry: CmsEntry }>(`/entries/${encodeURIComponent(editingId)}${action === "delete" ? "" : `/${action}`}`, { method: action === "delete" ? "DELETE" : "POST", body: JSON.stringify({ revision: value.revision, unlink: action === "delete" ? true : undefined }) });
@@ -296,9 +296,9 @@ export default function Dashboard() {
           saveFeedback={feedbackLocation === "save" ? feedback : null} dangerFeedback={feedbackLocation === "danger" ? feedback : null}
           onChange={change} onSave={() => void save()} onAction={action => void act(action)} onUpload={upload}
           getImageUrl={getImageUrl} onReload={reload} /> : <div>
-            {feedbackLocation !== "account" && feedback}
-            <p className={styles.hint}>Select a record or add one to start editing.</p>
-          </div>}
+          {feedbackLocation !== "account" && feedback}
+          <p className={styles.hint}>Select a record or add one to start editing.</p>
+        </div>}
       </div>
       <GameScores token={async () => { const session = await (await auth()).getSession(); const token = session.data?.session?.token; if (!token) throw new Error("Sign in again."); return token; }} />
     </>}
